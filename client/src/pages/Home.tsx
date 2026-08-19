@@ -141,13 +141,17 @@ function PosterCard({
           <h3 className="truncate">{item.title}</h3>
           <p>{item.seasons ?? item.type}</p>
         </button>
-        {item.watchUrl && onPlay && (
+        {((item.watchUrl && onPlay) || item.seriesSeasons?.length) && (
           <button
             type="button"
             className="assist-button"
             onClick={(event) => {
               event.stopPropagation();
-              onPlay();
+              if (item.watchUrl && onPlay) {
+                onPlay();
+              } else {
+                onOpen();
+              }
             }}
             title={`Assistir ${item.title} no EmbedPlay`}
             aria-label={`Assistir ${item.title} no EmbedPlay`}
