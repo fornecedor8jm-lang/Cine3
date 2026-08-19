@@ -141,10 +141,12 @@ a { color: inherit; text-decoration: none; }
 .row-controls { display: flex; gap: 6px; }
 .row-controls button { display: grid; place-items: center; width: 35px; height: 35px; color: var(--paper); border: 1px solid var(--line); background: transparent; cursor: pointer; transition: background 160ms ease, border-color 160ms ease; }
 .row-controls button:hover { border-color: var(--paper); background: rgba(240, 233, 220, 0.08); }
-.poster-row { display: flex; gap: 15px; overflow-x: auto; padding: 24px max(36px, calc((100% - 1440px) / 2 + 36px)) 10px; scrollbar-width: none; }
+.poster-row { display: flex; gap: 15px; overflow-x: auto; padding: 24px max(36px, calc((100% - 1440px) / 2 + 36px)) 10px; scrollbar-width: none; scroll-behavior: smooth; scroll-snap-type: x proximity; overscroll-behavior-x: contain; }
 .poster-row::-webkit-scrollbar { display: none; }
-.poster-card { flex: 0 0 178px; min-width: 0; }
+.poster-card { flex: 0 0 178px; min-width: 0; scroll-snap-align: start; }
 .poster-button { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; text-align: left; }
+.poster-button:focus-visible, .poster-caption button:focus-visible, .row-controls button:focus-visible, .main-nav button:focus-visible, .mobile-menu:focus-visible { outline: 2px solid var(--wine-bright); outline-offset: 4px; }
+.poster-caption > button:first-child { border: 0; background: transparent; }
 .poster-frame { position: relative; aspect-ratio: 0.72; overflow: hidden; background: var(--ink-card); border: 1px solid var(--line); transition: transform 220ms var(--ease-out), border-color 220ms ease, box-shadow 220ms ease; }
 .poster-frame img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(0.86) contrast(0.96); transition: transform 360ms var(--ease-out), filter 220ms ease; }
 .poster-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,13,18,0.1), transparent 45%, rgba(10,13,18,0.88) 100%); }
@@ -296,8 +298,8 @@ a { color: inherit; text-decoration: none; }
   .catalog-row, .search-results { padding-top: 42px; }
   .row-heading { align-items: start; }
   .row-controls { display: none; }
-  .poster-row { gap: 11px; padding-left: 16px; padding-right: 16px; }
-  .poster-card { flex-basis: 145px; }
+  .poster-row { gap: 11px; padding-left: 16px; padding-right: 16px; scroll-padding-inline: 16px; }
+  .poster-card { flex-basis: clamp(138px, 42vw, 170px); }
   .poster-hover-copy { opacity: 1; transform: none; }
   .poster-open { display: none; }
   .results-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 12px; }

@@ -54,8 +54,8 @@ function TopFiveCard({
       <button
         type="button"
         className="top-five-poster"
-        onClick={onSelect}
-        aria-label={`Selecionar Top ${rank}: ${item.title}`}
+        onClick={onOpen}
+        aria-label={`Abrir detalhes de Top ${rank}: ${item.title}`}
       >
         <span className="top-five-rank">Top {rank}</span>
         <img src={item.poster} alt={`Pôster de ${item.title}`} loading="lazy" />
@@ -126,10 +126,21 @@ function PosterCard({
         </div>
       </button>
       <div className="poster-caption">
-        <div className="min-w-0 flex-1 cursor-pointer" onClick={onOpen}>
+        <button
+          type="button"
+          className="min-w-0 flex-1 cursor-pointer text-left"
+          onClick={onOpen}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              onOpen();
+            }
+          }}
+          aria-label={`Abrir detalhes de ${item.title}`}
+        >
           <h3 className="truncate">{item.title}</h3>
           <p>{item.seasons ?? item.type}</p>
-        </div>
+        </button>
         {item.watchUrl && onPlay && (
           <button
             type="button"
@@ -600,13 +611,17 @@ export default function Home() {
           </button>
 
           <nav
+            id="main-navigation"
             className={`main-nav ${mobileOpen ? "is-open" : ""}`}
             aria-label="Navegação principal"
           >
             <button
               className="active"
               type="button"
-              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              onClick={() => {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+                setMobileOpen(false);
+              }}
             >
               Início
             </button>
@@ -647,7 +662,9 @@ export default function Home() {
               className="mobile-menu"
               type="button"
               onClick={() => setMobileOpen((open) => !open)}
-              aria-label="Abrir menu"
+              aria-expanded={mobileOpen}
+              aria-controls="main-navigation"
+              aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"}
             >
               <Menu size={20} />
             </button>
