@@ -368,40 +368,57 @@ function DetailsModal({
 
           {/* Único botão principal de reprodução */}
           {item.seriesSeasons?.length && item.embedPlayId ? (
-            <div className="mt-4 space-y-3">
-              <div className="grid grid-cols-2 gap-2">
-                <label className="text-xs uppercase tracking-[0.16em] text-[#b8ccca]">
-                  Temporada
-                  <select
-                    className="mt-1 w-full border border-[#f6eddb]/20 bg-[#061216] px-3 py-2 text-sm text-[#f6eddb] outline-none focus:border-[#d65b72]"
-                    value={selectedSeasonNumber}
-                    onChange={(event) => {
-                      const nextSeasonNumber = Number(event.target.value);
-                      const nextSeason = item.seriesSeasons?.find((season) => season.number === nextSeasonNumber);
-                      setSelectedSeasonNumber(nextSeasonNumber);
-                      setSelectedEpisodeNumber(nextSeason?.episodes[0]?.number ?? 1);
+            <section className="episode-picker" aria-labelledby="episode-picker-title">
+              <div className="episode-picker-heading">
+                <div>
+                  <p className="section-kicker"><span /> Guia de episódios</p>
+                  <h3 id="episode-picker-title">Escolha seu próximo capítulo</h3>
+                </div>
+                <span className="episode-count">{selectedSeason?.episodes.length ?? 0} episódios</span>
+              </div>
+              <div className="season-chips" role="tablist" aria-label="Temporadas">
+                {item.seriesSeasons.map((season) => (
+                  <button
+                    key={season.number}
+                    type="button"
+                    role="tab"
+                    aria-selected={selectedSeasonNumber === season.number}
+                    className={selectedSeasonNumber === season.number ? "is-active" : ""}
+                    onClick={() => {
+                      setSelectedSeasonNumber(season.number);
+                      setSelectedEpisodeNumber(season.episodes[0]?.number ?? 1);
                     }}
                   >
-                    {item.seriesSeasons.map((season) => (
-                      <option key={season.number} value={season.number}>Temporada {season.number}</option>
-                    ))}
-                  </select>
-                </label>
-                <label className="text-xs uppercase tracking-[0.16em] text-[#b8ccca]">
-                  Episódio
-                  <select
-                    className="mt-1 w-full border border-[#f6eddb]/20 bg-[#061216] px-3 py-2 text-sm text-[#f6eddb] outline-none focus:border-[#d65b72]"
-                    value={selectedEpisode?.number ?? selectedEpisodeNumber}
-                    onChange={(event) => setSelectedEpisodeNumber(Number(event.target.value))}
-                  >
-                    {selectedSeason?.episodes.map((episode) => (
-                      <option key={episode.number} value={episode.number}>
-                        {String(episode.number).padStart(2, "0")} · {episode.title}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                    T{String(season.number).padStart(2, "0")}
+                  </button>
+                ))}
               </div>
+              <div className="episode-list" role="listbox" aria-label={`Episódios da temporada ${selectedSeasonNumber}`}>
+                {selectedSeason?.episodes.map((episode) => (
+                  <button
+                    key={episode.number}
+                    type="button"
+                    role="option"
+                    aria-selected={selectedEpisode?.number === episode.number}
+                    className={`episode-card ${selectedEpisode?.number === episode.number ? "is-active" : ""}`}
+                    onClick={() => setSelectedEpisodeNumber(episode.number)}
+                  >
+                    <span className="episode-number">{String(episode.number).padStart(2, "0")}</span>
+                    <span className="episode-card-copy">
+                      <strong>{episode.title}</strong>
+                      <small>{episode.synopsis ? "Sinopse disponível" : "Detalhes do episódio"}</small>
+                    </span>
+                    <span className="episode-card-mark">{selectedEpisode?.number === episode.number ? "●" : "○"}</span>
+                  </button>
+                ))}
+              </div>
+              {selectedEpisode && (
+                <div className="episode-synopsis-panel">
+                  <div className="episode-synopsis-label"><BookOpen size={14} /> Sinopse</div>
+                  <h4>E{String(selectedEpisode.number).padStart(2, "0")} · {selectedEpisode.title}</h4>
+                  <p>{selectedEpisode.synopsis ?? "A sinopse deste episódio será adicionada em breve."}</p>
+                </div>
+              )}
               <button
                 id={`play-now-${item.id}`}
                 className="button button-primary watch-button w-full justify-center"
@@ -418,7 +435,7 @@ function DetailsModal({
               >
                 <Play size={18} fill="currentColor" /> Assistir agora
               </button>
-            </div>
+            </section>
           ) : item.watchUrl ? (
             <div className="mt-4">
               <button

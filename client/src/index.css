@@ -201,6 +201,30 @@ a { color: inherit; text-decoration: none; }
 .watch-caption { margin: 10px 0 0; color: var(--paper-soft); font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase; }
 .watch-instructions { margin: 14px 0 0; padding: 12px 14px; color: var(--paper); border-left: 2px solid var(--wine-bright); background: rgba(165, 47, 75, 0.12); font-size: 11px; line-height: 1.6; }
 .watch-instructions strong { color: var(--bronze); font-weight: 800; }
+.episode-picker { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); }
+.episode-picker-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; }
+.episode-picker-heading .section-kicker { margin-bottom: 9px; }
+.episode-picker-heading h3 { margin: 0; color: var(--paper); font-family: "DM Serif Display", serif; font-size: 27px; font-weight: 400; line-height: 1; }
+.episode-count { color: var(--bronze); font-size: 9px; letter-spacing: 0.13em; text-transform: uppercase; white-space: nowrap; }
+.season-chips { display: flex; gap: 6px; margin-top: 20px; overflow-x: auto; padding-bottom: 5px; scrollbar-width: none; }
+.season-chips::-webkit-scrollbar { display: none; }
+.season-chips button { flex: 0 0 auto; min-width: 45px; height: 31px; padding: 0 10px; color: var(--paper-soft); border: 1px solid var(--line); background: rgba(246,237,219,0.035); cursor: pointer; font-size: 9px; font-weight: 800; letter-spacing: 0.12em; transition: color 160ms ease, border-color 160ms ease, background 160ms ease, transform 160ms var(--ease-out); }
+.season-chips button:hover { color: var(--paper); border-color: var(--line-strong); background: rgba(246,237,219,0.08); }
+.season-chips button:active { transform: scale(0.96); }
+.season-chips button.is-active { color: var(--paper); border-color: var(--wine-bright); background: var(--wine); box-shadow: 0 5px 18px rgba(165,47,75,0.24); }
+.episode-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; max-height: 246px; margin-top: 14px; padding-right: 5px; overflow-y: auto; scrollbar-color: var(--wine) transparent; }
+.episode-card { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 10px 11px; color: var(--paper-soft); border: 1px solid var(--line); background: rgba(246,237,219,0.025); cursor: pointer; text-align: left; transition: color 160ms ease, border-color 160ms ease, background 160ms ease, transform 160ms var(--ease-out); }
+.episode-card:hover { color: var(--paper); border-color: var(--line-strong); background: rgba(246,237,219,0.07); transform: translateX(2px); }
+.episode-card.is-active { color: var(--paper); border-color: rgba(214,91,114,0.72); background: rgba(165,47,75,0.22); }
+.episode-number { display: grid; place-items: center; flex: 0 0 26px; height: 26px; color: var(--wine-bright); border: 1px solid rgba(214,91,114,0.42); font-size: 9px; font-weight: 800; }
+.episode-card-copy { display: flex; flex-direction: column; min-width: 0; gap: 4px; }
+.episode-card-copy strong { overflow: hidden; color: inherit; font-size: 10px; font-weight: 700; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+.episode-card-copy small { color: #7f8790; font-size: 8px; letter-spacing: 0.08em; text-transform: uppercase; }
+.episode-card-mark { margin-left: auto; color: var(--wine-bright); font-size: 10px; }
+.episode-synopsis-panel { margin-top: 14px; padding: 15px 16px 16px; border-left: 2px solid var(--wine-bright); background: rgba(10,13,18,0.3); }
+.episode-synopsis-label { display: flex; align-items: center; gap: 7px; color: var(--bronze); font-size: 9px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
+.episode-synopsis-panel h4 { margin: 10px 0 6px; color: var(--paper); font-family: "DM Serif Display", serif; font-size: 21px; font-weight: 400; line-height: 1.05; }
+.episode-synopsis-panel p { margin: 0; color: var(--paper-soft); font-size: 11px; line-height: 1.65; }
 .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
 .tag-list span { padding: 5px 8px; color: var(--paper-soft); border: 1px solid var(--line); font-size: 9px; }
 .detail-note { display: inline-flex; align-items: center; gap: 6px; color: #8b9298; font-size: 10px; }
@@ -280,7 +304,9 @@ a { color: inherit; text-decoration: none; }
   .empty-list { margin-top: 36px; }
   .details-modal { display: block; max-height: calc(100vh - 24px); }
   .details-visual { height: 310px; min-height: 0; }
-  .details-content { padding: 32px 24px 28px; }
+  .details-content { padding: 42px 28px 32px; }
+  .episode-list { grid-template-columns: 1fr; max-height: 282px; }
+  .episode-picker-heading h3 { font-size: 24px; }
   .details-content h2 { font-size: 3.6rem; }
   .modal-layer { padding: 12px; }
   .site-footer { display: block; }
