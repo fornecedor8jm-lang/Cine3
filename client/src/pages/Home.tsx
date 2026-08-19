@@ -22,6 +22,15 @@ import MoviePlayerModal from "@/components/MoviePlayerModal";
 
 const markUrl = "/posters/cineclub-mark_87e117a8.png";
 
+type PlaybackSelection = {
+  item: CatalogItem;
+  watchUrl: string;
+  episodeLabel?: string;
+};
+
+const buildEmbedPlayEpisodeUrl = (item: CatalogItem, season: number, episode: number) =>
+  `https://embedplayapi.top/embed/${item.embedPlayId}/${season}/${episode}`;
+
 function ratingStars(rating?: number) {
   const filled = Math.max(0, Math.min(5, Math.round((rating ?? 0) / 2)));
   return `${"★".repeat(filled)}${"☆".repeat(5 - filled)}`;
@@ -224,9 +233,14 @@ function DetailsModal({
   isFavorite: boolean;
   onClose: () => void;
   onToggleFavorite: () => void;
-  onPlayMovie?: (item: CatalogItem) => void;
+  onPlayMovie?: (selection: PlaybackSelection) => void;
 }) {
   const [shareStatus, setShareStatus] = useState<"idle" | "copied">("idle");
+  const firstSeason = item.seriesSeasons?.[0];
+  const [selectedSeasonNumber, setSelectedSeasonNumber] = useState(firstSeason?.number ?? 1);
+  const [selectedEpisodeNumber, setSelectedEpisodeNumber] = useState(firstSeason?.episodes[0]?.number ?? 1);
+  const selectedSeason = item.seriesSeasons?.find((season) => season.number === selectedSeasonNumber) ?? firstSeason;
+  const selectedEpisode = selectedSeason?.episodes.find((episode) => episode.number === selectedEpisodeNumber) ?? selectedSeason?.episodes[0];
 
   useEffect(() => {
     const handleKey = (event: KeyboardEvent) => {
@@ -353,7 +367,59 @@ function DetailsModal({
           </div>
 
           {/* Único botão principal de reprodução */}
-          {item.watchUrl ? (
+          {item.seriesSeasons?.length && item.embedPlayId ? (
+            <div className="mt-4 space-y-3">
+              <div className="grid grid-cols-2 gap-2">
+                <label className="text-xs uppercase tracking-[0.16em] text-[#b8ccca]">
+                  Temporada
+                  <select
+                    className="mt-1 w-full border border-[#f6eddb]/20 bg-[#061216] px-3 py-2 text-sm text-[#f6eddb] outline-none focus:border-[#d65b72]"
+                    value={selectedSeasonNumber}
+                    onChange={(event) => {
+                      const nextSeasonNumber = Number(event.target.value);
+                      const nextSeason = item.seriesSeasons?.find((season) => season.number === nextSeasonNumber);
+                      setSelectedSeasonNumber(nextSeasonNumber);
+                      setSelectedEpisodeNumber(nextSeason?.episodes[0]?.number ?? 1);
+                    }}
+                  >
+                    {item.seriesSeasons.map((season) => (
+                      <option key={season.number} value={season.number}>Temporada {season.number}</option>
+                    ))}
+                  </select>
+                </label>
+                <label className="text-xs uppercase tracking-[0.16em] text-[#b8ccca]">
+                  Episódio
+                  <select
+                    className="mt-1 w-full border border-[#f6eddb]/20 bg-[#061216] px-3 py-2 text-sm text-[#f6eddb] outline-none focus:border-[#d65b72]"
+                    value={selectedEpisode?.number ?? selectedEpisodeNumber}
+                    onChange={(event) => setSelectedEpisodeNumber(Number(event.target.value))}
+                  >
+                    {selectedSeason?.episodes.map((episode) => (
+                      <option key={episode.number} value={episode.number}>
+                        {String(episode.number).padStart(2, "0")} · {episode.title}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              <button
+                id={`play-now-${item.id}`}
+                className="button button-primary watch-button w-full justify-center"
+                type="button"
+                onClick={() => {
+                  if (!onPlayMovie || !selectedSeason || !selectedEpisode) return;
+                  onClose();
+                  onPlayMovie({
+                    item,
+                    watchUrl: buildEmbedPlayEpisodeUrl(item, selectedSeason.number, selectedEpisode.number),
+                    episodeLabel: `T${String(selectedSeason.number).padStart(2, "0")} · E${String(selectedEpisode.number).padStart(2, "0")} — ${selectedEpisode.title}`,
+                  });
+                }}
+              >
+                <Play size={18} fill="currentColor" /> Assistir agora
+              </button>
+            </div>
+          ) : item.watchUrl ? (
             <div className="mt-4">
               <button
                 id={`play-now-${item.id}`}
@@ -361,7 +427,7 @@ function DetailsModal({
                 type="button"
                 onClick={() => {
                   onClose();
-                  if (onPlayMovie) onPlayMovie(item);
+                  if (onPlayMovie) onPlayMovie({ item, watchUrl: item.watchUrl! });
                 }}
               >
                 <Play size={18} fill="currentColor" /> Assistir agora
@@ -390,7 +456,7 @@ export default function Home() {
   const [query, setQuery] = useState("");
   const [activeFilter, setActiveFilter] = useState("Tudo");
   const [selectedItem, setSelectedItem] = useState<CatalogItem | null>(null);
-  const [playingMovie, setPlayingMovie] = useState<CatalogItem | null>(null);
+  const [playingMovie, setPlayingMovie] = useState<PlaybackSelection | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [topIndex, setTopIndex] = useState(0);
@@ -415,7 +481,7 @@ export default function Home() {
     const sharedItem = getCatalogItem(sharedId);
     if (sharedItem) {
       if ((params.get("assistir") || params.get("filme")) && sharedItem.watchUrl) {
-        setPlayingMovie(sharedItem);
+        setPlayingMovie({ item: sharedItem, watchUrl: sharedItem.watchUrl });
       } else {
         setSelectedItem(sharedItem);
       }
@@ -427,6 +493,14 @@ export default function Home() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const playCatalogItem = (item: CatalogItem) => {
+    if (item.watchUrl) {
+      setPlayingMovie({ item, watchUrl: item.watchUrl });
+    } else {
+      setSelectedItem(item);
+    }
+  };
 
   const toggleFavorite = (item: CatalogItem) =>
     setFavorites((current) =>
@@ -592,7 +666,7 @@ export default function Home() {
                 type="button"
                 onClick={() => {
                   if (hero.watchUrl) {
-                    setPlayingMovie(hero);
+                    playCatalogItem(hero);
                   } else {
                     setSelectedItem(hero);
                   }
@@ -705,7 +779,7 @@ export default function Home() {
                       item={item}
                       isFavorite={favorites.includes(item.id)}
                       onOpen={() => setSelectedItem(item)}
-                      onPlay={item.watchUrl ? () => setPlayingMovie(item) : undefined}
+                      onPlay={item.watchUrl ? () => playCatalogItem(item) : undefined}
                       onToggleFavorite={() => toggleFavorite(item)}
                     />
                   ))}
@@ -728,7 +802,7 @@ export default function Home() {
                   items={favoriteItems}
                   favorites={favorites}
                   onOpen={setSelectedItem}
-                  onPlay={setPlayingMovie}
+                  onPlay={playCatalogItem}
                   onToggleFavorite={toggleFavorite}
                 />
               )}
@@ -759,7 +833,7 @@ export default function Home() {
                     items={items}
                     favorites={favorites}
                     onOpen={setSelectedItem}
-                    onPlay={setPlayingMovie}
+                    onPlay={playCatalogItem}
                     onToggleFavorite={toggleFavorite}
                   />
                 );
@@ -823,9 +897,9 @@ export default function Home() {
           item={selectedItem}
           isFavorite={favorites.includes(selectedItem.id)}
           onClose={() => setSelectedItem(null)}
-          onPlayMovie={(movie) => {
+          onPlayMovie={(selection) => {
             setSelectedItem(null);
-            setPlayingMovie(movie);
+            setPlayingMovie(selection);
           }}
           onToggleFavorite={() => toggleFavorite(selectedItem)}
         />
@@ -833,7 +907,9 @@ export default function Home() {
 
       {playingMovie && (
         <MoviePlayerModal
-          movie={playingMovie}
+          movie={playingMovie.item}
+          watchUrl={playingMovie.watchUrl}
+          episodeLabel={playingMovie.episodeLabel}
           onClose={() => setPlayingMovie(null)}
         />
       )}

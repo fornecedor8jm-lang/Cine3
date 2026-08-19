@@ -5,11 +5,15 @@ import { type CatalogItem } from "@/lib/catalog";
 interface MoviePlayerModalProps {
   movie: CatalogItem;
   onClose: () => void;
+  watchUrl?: string;
+  episodeLabel?: string;
 }
 
 export default function MoviePlayerModal({
   movie,
   onClose,
+  watchUrl,
+  episodeLabel,
 }: MoviePlayerModalProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -89,7 +93,12 @@ export default function MoviePlayerModal({
           <div className="min-w-0 text-center px-2">
             <h2 className="text-sm sm:text-base font-bold text-[#f6eddb] truncate font-serif">
               {movie.title}
-              {movie.year && (
+              {episodeLabel && (
+                <span className="ml-1.5 text-xs font-normal text-[#b8ccca]/80">
+                  · {episodeLabel}
+                </span>
+              )}
+              {!episodeLabel && movie.year && (
                 <span className="ml-1.5 text-xs font-normal text-[#b8ccca]/80">
                   ({movie.year})
                 </span>
@@ -154,11 +163,11 @@ export default function MoviePlayerModal({
                 </div>
               )}
             </div>
-          ) : movie.watchUrl ? (
+          ) : watchUrl ? (
             <iframe
               key={`${movie.id}-${reloadKey}`}
               id="ve-iframe"
-              src={movie.watchUrl}
+              src={watchUrl}
               title={`Reprodutor de ${movie.title}`}
               width="100%"
               height="100%"

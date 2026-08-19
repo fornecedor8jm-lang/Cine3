@@ -7,6 +7,16 @@ export type AccessLink = {
   note?: string;
 };
 
+export type SeriesEpisode = {
+  number: number;
+  title: string;
+};
+
+export type SeriesSeason = {
+  number: number;
+  episodes: SeriesEpisode[];
+};
+
 export type CatalogItem = {
   id: string;
   title: string;
@@ -25,6 +35,8 @@ export type CatalogItem = {
   rating?: string;
   watchUrl?: string;
   watchLabel?: string;
+  embedPlayId?: string;
+  seriesSeasons?: SeriesSeason[];
   trailerUrl?: string;
   trailerLabel?: string;
   availability?: string;
@@ -281,7 +293,37 @@ export const catalog: CatalogItem[] = [
     imdbVotes: "545 mil",
     imdbUrl: "https://www.imdb.com/title/tt0460681/",
     rating: "16",
-    availability: "Todas as temporadas e episódios",
+    availability: "EmbedPlay · temporada 1 em teste",
+    embedPlayId: "1622",
+    seriesSeasons: [
+      {
+        number: 1,
+        episodes: [
+          { number: 1, title: "Pilot" },
+          { number: 2, title: "Wendigo" },
+          { number: 3, title: "Dead in the Water" },
+          { number: 4, title: "Phantom Traveler" },
+          { number: 5, title: "Bloody Mary" },
+          { number: 6, title: "Skin" },
+          { number: 7, title: "Hook Man" },
+          { number: 8, title: "Bugs" },
+          { number: 9, title: "Home" },
+          { number: 10, title: "Asylum" },
+          { number: 11, title: "Scarecrow" },
+          { number: 12, title: "Faith" },
+          { number: 13, title: "Route 666" },
+          { number: 14, title: "Nightmare" },
+          { number: 15, title: "The Benders" },
+          { number: 16, title: "Shadow" },
+          { number: 17, title: "Hell House" },
+          { number: 18, title: "Something Wicked" },
+          { number: 19, title: "Provenance" },
+          { number: 20, title: "Dead Man's Blood" },
+          { number: 21, title: "Salvation" },
+          { number: 22, title: "Devil's Trap" },
+        ],
+      },
+    ],
     accessLinks: [
       { label: "1ª temporada", kind: "photos", href: "https://photos.app.goo.gl/2vGytkk5hVmmvFPZ9" },
       { label: "2ª temporada", kind: "photos", href: "https://photos.app.goo.gl/2C9yJuAbSWv1dexR7" },
