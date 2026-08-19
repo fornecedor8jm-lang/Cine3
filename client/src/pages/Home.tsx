@@ -144,15 +144,16 @@ function PosterCard({
         {item.watchUrl && onPlay && (
           <button
             type="button"
-            className="save-button text-[#d65b72] hover:text-[#f6eddb]"
-            onClick={(e) => {
-              e.stopPropagation();
+            className="assist-button"
+            onClick={(event) => {
+              event.stopPropagation();
               onPlay();
             }}
-            title={`Assistir ${item.title}`}
-            aria-label={`Assistir ${item.title}`}
+            title={`Assistir ${item.title} no EmbedPlay`}
+            aria-label={`Assistir ${item.title} no EmbedPlay`}
           >
-            <Play size={13} fill="currentColor" />
+            <Play size={12} fill="currentColor" />
+            <span>Assistir agora</span>
           </button>
         )}
         <button
