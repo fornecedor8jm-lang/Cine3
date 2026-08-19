@@ -62,6 +62,8 @@ export default function MoviePlayerModal({
     setReloadKey((prev) => prev + 1);
   };
 
+  const contentLabel = episodeLabel ? "episódio" : movie.type === "Filme" ? "filme" : "título";
+
   return (
     <div
       id="movie-player-backdrop"
@@ -127,10 +129,10 @@ export default function MoviePlayerModal({
               className="p-6 text-center max-w-md mx-4 bg-[#0a1a1f] border border-[#f6eddb]/20 shadow-2xl text-[#f6eddb]"
             >
               <p className="font-semibold text-sm sm:text-base text-[#f6eddb] mb-2 leading-snug">
-                O provedor não conseguiu carregar este título.
+                O provedor não conseguiu carregar este {contentLabel}.
               </p>
               <p className="text-xs sm:text-sm text-[#b8ccca] mb-5 leading-relaxed">
-                Verifique a conexão, tente recarregar ou escolha outro episódio. Se o problema persistir, o conteúdo pode não estar disponível no EmbedPlay.
+                Verifique a conexão, tente recarregar ou escolha outro conteúdo. Se o problema persistir, este {contentLabel} pode não estar disponível no EmbedPlay.
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-2.5">

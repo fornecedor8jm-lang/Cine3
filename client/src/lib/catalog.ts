@@ -51,7 +51,7 @@ const poster = (name: string) => `${storage}${name}`;
 export const catalog: CatalogItem[] = [
   {
     id: "lethal-weapon-1",
-    title: "Máquina Mortífera",
+    title: "Máquina Mortífera (1987)",
     year: "1987",
     type: "Filme",
     genres: ["Ação", "Policial"],
@@ -123,7 +123,7 @@ export const catalog: CatalogItem[] = [
   },
   {
     id: "lethal-weapon-series",
-    title: "Máquina Mortífera",
+    title: "Máquina Mortífera — Série (2016)",
     year: "2016",
     type: "Série",
     genres: ["Ação", "Policial", "Drama"],
