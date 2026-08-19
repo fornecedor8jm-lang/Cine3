@@ -19,7 +19,6 @@ export default function MoviePlayerModal({
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const [hasError, setHasError] = useState(false);
-  const [showInstructions, setShowInstructions] = useState(false);
 
   // Body scroll lock & ESC key handling
   useEffect(() => {
@@ -60,7 +59,6 @@ export default function MoviePlayerModal({
 
   const handleReload = () => {
     setHasError(false);
-    setShowInstructions(false);
     setReloadKey((prev) => prev + 1);
   };
 
@@ -125,14 +123,14 @@ export default function MoviePlayerModal({
         <div className="relative w-full h-full flex-1 bg-black flex items-center justify-center overflow-hidden">
           {hasError ? (
             <div
-              id="player-adblock-fallback"
+              id="player-error-fallback"
               className="p-6 text-center max-w-md mx-4 bg-[#0a1a1f] border border-[#f6eddb]/20 shadow-2xl text-[#f6eddb]"
             >
               <p className="font-semibold text-sm sm:text-base text-[#f6eddb] mb-2 leading-snug">
-                Por favor, desative o bloqueador de anúncios para assistir.
+                O provedor não conseguiu carregar este título.
               </p>
               <p className="text-xs sm:text-sm text-[#b8ccca] mb-5 leading-relaxed">
-                Os anúncios ajudam a manter o site e os servidores funcionando gratuitamente.
+                Verifique a conexão, tente recarregar ou escolha outro episódio. Se o problema persistir, o conteúdo pode não estar disponível no EmbedPlay.
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-2.5">
@@ -145,23 +143,7 @@ export default function MoviePlayerModal({
                   Recarregar player
                 </button>
 
-                <button
-                  id="player-error-guide-btn"
-                  type="button"
-                  onClick={() => setShowInstructions((prev) => !prev)}
-                  className="px-4 py-2 bg-[#12353e] hover:bg-[#194650] text-[#b8ccca] hover:text-[#f6eddb] text-xs font-semibold border border-[#f6eddb]/20 transition-colors"
-                >
-                  Como desativar o bloqueador
-                </button>
               </div>
-
-              {showInstructions && (
-                <div className="mt-4 p-3 text-left text-xs bg-[#061216] border border-[#f6eddb]/10 text-[#b8ccca] space-y-1.5">
-                  <p>1. Clique no ícone da sua extensão de bloqueador de anúncios (ex: uBlock, AdBlock) no navegador.</p>
-                  <p>2. Pause ou desative a proteção apenas para este site.</p>
-                  <p>3. Clique no botão <strong>Recarregar player</strong> acima.</p>
-                </div>
-              )}
             </div>
           ) : watchUrl ? (
             <iframe
